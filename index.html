@@ -2,26 +2,29 @@
 <html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>HITS Corredora de Seguros | Hire It Safe</title>
+    
+    <link rel="icon" type="image/png" href="img/favicon.png">
     
     <script src="https://cdn.tailwindcss.com"></script>
     
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
     
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        // Colores extraídos aproximados del logo
-                        'hits-blue': '#004B85',   /* Azul Corporativo Principal */
-                        'hits-dark': '#00335c',   /* Azul más oscuro para hovers */
-                        'hits-red': '#D64531',    /* Rojo/Naranja del icono del click */
-                        'hits-gray': '#9CA3AF',   /* Gris del slogan */
-                        'hits-light': '#F3F4F6',  /* Fondo gris muy suave */
+                        'hits-blue': '#004B85',   
+                        'hits-dark': '#00335c',   
+                        'hits-red': '#D64531',    
+                        'hits-gray': '#9CA3AF',   
+                        'hits-light': '#F3F4F6',  
                     },
                     fontFamily: {
                         serif: ['"Playfair Display"', 'serif'],
@@ -32,6 +35,14 @@
         }
     </script>
     <style>
+        /* FIX CRÍTICO: Prevenir desbordamiento horizontal y la franja blanca */
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            position: relative;
+        }
+
         /* Estilos personalizados */
         .glass-nav {
             background: rgba(255, 255, 255, 0.95);
@@ -48,7 +59,6 @@
             z-index: -1;
         }
         .hero-overlay {
-            /* Degradado azul oscuro sobre el video para que el texto blanco resalte */
             background: linear-gradient(to right, rgba(0, 75, 133, 0.9) 0%, rgba(0, 30, 60, 0.6) 100%);
         }
         .whatsapp-float {
@@ -62,21 +72,11 @@
         .whatsapp-float:hover {
             transform: scale(1.1) translateY(-5px);
         }
-        
-        /* Animación suave de entrada */
-        .fade-up {
-            animation: fadeUp 1s ease-out forwards;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        @keyframes fadeUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
     </style>
 </head>
 <body class="font-sans text-gray-700 antialiased bg-white">
 
-    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" data-aos="fade-down" data-aos-duration="1000">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-24">
                 <div class="flex-shrink-0 flex items-center">
@@ -104,17 +104,17 @@
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-20">
             <div class="lg:w-3/4">
-                <div class="inline-block border-l-4 border-hits-red pl-4 mb-6 fade-up" style="animation-delay: 0.1s;">
+                <div class="inline-block border-l-4 border-hits-red pl-4 mb-6" data-aos="fade-right" data-aos-delay="200">
                     <span class="text-gray-200 font-bold tracking-[0.15em] uppercase text-sm">Respaldo Integral</span>
                 </div>
-                <h1 class="text-5xl sm:text-7xl font-serif font-bold text-white leading-tight mb-6 fade-up" style="animation-delay: 0.2s;">
+                <h1 class="text-5xl sm:text-7xl font-serif font-bold text-white leading-tight mb-6" data-aos="fade-up" data-aos-delay="400">
                     Hire It <span class="text-hits-red">Safe</span>.<br>
                     Seguros con visión legal.
                 </h1>
-                <p class="text-lg sm:text-xl text-gray-300 mb-10 font-light max-w-2xl fade-up" style="animation-delay: 0.3s;">
+                <p class="text-lg sm:text-xl text-gray-300 mb-10 font-light max-w-2xl" data-aos="fade-up" data-aos-delay="600">
                     Corredora boutique liderada por abogados. Entendemos la letra chica para que tú no tengas que preocuparte por ella. Innovación en seguros, rigor en la defensa.
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4 fade-up" style="animation-delay: 0.4s;">
+                <div class="flex flex-col sm:flex-row gap-4" data-aos="fade-up" data-aos-delay="800">
                     <a href="#servicios" class="bg-hits-red text-white px-8 py-4 rounded shadow-lg hover:bg-red-700 transition font-bold text-center uppercase tracking-wide">
                         Ver Soluciones
                     </a>
@@ -130,14 +130,14 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
-                <div class="lg:col-span-5 relative">
+                <div class="lg:col-span-5 relative" data-aos="fade-right" data-aos-duration="1200">
                     <div class="absolute -top-6 -left-6 w-full h-full bg-hits-light rounded-lg z-0"></div>
                     <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1742&q=80" 
                          alt="Abogado y Corredor" 
                          class="relative z-10 w-full rounded shadow-xl object-cover grayscale hover:grayscale-0 transition duration-700">
                 </div>
 
-                <div class="lg:col-span-7 lg:pl-10">
+                <div class="lg:col-span-7 lg:pl-10" data-aos="fade-left" data-aos-duration="1200">
                     <h2 class="text-hits-blue font-serif text-4xl font-bold mb-6">Innovación Boutique.<br>Seriedad Jurídica.</h2>
                     <p class="text-gray-600 mb-6 text-lg font-light leading-relaxed">
                         HITS nace para llenar un vacío en el mercado: la desconexión entre la póliza contratada y la defensa real ante un siniestro.
@@ -147,12 +147,12 @@
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 border-t border-gray-100 pt-8">
-                        <div>
+                        <div data-aos="zoom-in" data-aos-delay="200">
                             <i class="ph ph-gavel text-4xl text-hits-red mb-3"></i>
                             <h4 class="font-bold text-hits-blue text-lg">Respaldo Legal</h4>
                             <p class="text-sm text-gray-500">Supervisión de abogados en cada contrato y siniestro.</p>
                         </div>
-                        <div>
+                        <div data-aos="zoom-in" data-aos-delay="400">
                             <i class="ph ph-handshake text-4xl text-hits-red mb-3"></i>
                             <h4 class="font-bold text-hits-blue text-lg">Atención Boutique</h4>
                             <p class="text-sm text-gray-500">Sin call centers. Trato directo, rápido y personalizado.</p>
@@ -164,18 +164,18 @@
         </div>
     </section>
 
-    <section id="servicios" class="py-24 bg-hits-light relative">
+    <section id="servicios" class="py-24 bg-hits-light relative overflow-hidden">
         <div class="absolute top-0 right-0 w-1/3 h-full bg-gray-200 opacity-20 transform skew-x-12 z-0"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-16 max-w-3xl mx-auto">
+            <div class="text-center mb-16 max-w-3xl mx-auto" data-aos="fade-up">
                 <span class="text-hits-red font-bold tracking-widest uppercase text-xs">Nuestras Áreas</span>
                 <h2 class="text-hits-blue font-serif text-4xl font-bold mt-3 mb-4">Protegemos lo que más valoras</h2>
                 <p class="text-gray-500">Coberturas diseñadas estratégicamente para profesionales, empresas y familias.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-2xl transition duration-300 group cursor-pointer border-b-4 border-transparent hover:border-hits-red">
+                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-2xl transition duration-300 group cursor-pointer border-b-4 border-transparent hover:border-hits-red" data-aos="fade-up" data-aos-delay="100">
                     <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-hits-blue transition">
                         <i class="ph ph-first-aid text-3xl text-hits-blue group-hover:text-white transition"></i>
                     </div>
@@ -186,7 +186,7 @@
                     <span class="text-hits-red text-sm font-bold uppercase tracking-wider group-hover:underline">Detalles &rarr;</span>
                 </div>
 
-                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-2xl transition duration-300 group cursor-pointer border-b-4 border-transparent hover:border-hits-red">
+                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-2xl transition duration-300 group cursor-pointer border-b-4 border-transparent hover:border-hits-red" data-aos="fade-up" data-aos-delay="200">
                     <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-hits-blue transition">
                         <i class="ph ph-briefcase text-3xl text-hits-blue group-hover:text-white transition"></i>
                     </div>
@@ -197,7 +197,7 @@
                     <span class="text-hits-red text-sm font-bold uppercase tracking-wider group-hover:underline">Detalles &rarr;</span>
                 </div>
 
-                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-2xl transition duration-300 group cursor-pointer border-b-4 border-transparent hover:border-hits-red">
+                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-2xl transition duration-300 group cursor-pointer border-b-4 border-transparent hover:border-hits-red" data-aos="fade-up" data-aos-delay="300">
                     <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-hits-blue transition">
                         <i class="ph ph-house-line text-3xl text-hits-blue group-hover:text-white transition"></i>
                     </div>
@@ -218,7 +218,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
                 
-                <div class="text-white flex flex-col justify-center">
+                <div class="text-white flex flex-col justify-center" data-aos="fade-right">
                     <h2 class="font-serif text-4xl font-bold mb-6">¿Hablamos?</h2>
                     <p class="text-gray-300 mb-10 text-lg font-light">
                         Déjanos tus datos. Un especialista analizará tu caso y te contactará con una propuesta a tu medida.
@@ -247,8 +247,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white p-8 rounded-lg shadow-2xl">
-                    
+                <div class="bg-white p-8 rounded-lg shadow-2xl" data-aos="fade-left" data-aos-delay="200">
                     <div id="hubspot-container">
                         <div class="mb-6">
                             <h3 class="text-hits-blue text-xl font-bold mb-1">Solicitar Contacto</h3>
@@ -291,8 +290,7 @@
                                 Enviar
                             </button>
                         </form>
-                        </div>
-
+                    </div>
                 </div>
             </div>
         </div>
@@ -315,9 +313,18 @@
         </div>
     </footer>
 
-    <a href="https://wa.me/56900000000" target="_blank" class="whatsapp-float bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center hover:bg-green-600">
+    <a href="https://wa.me/56900000000" target="_blank" class="whatsapp-float bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center hover:bg-green-600" data-aos="zoom-in" data-aos-delay="1000">
         <i class="ph ph-whatsapp-logo text-3xl"></i>
     </a>
 
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800, 
+            once: true,     
+            offset: 50,
+            disable: 'mobile' /* Opcional: Desactivar en móviles si causa problemas de rendimiento */
+        });
+    </script>
 </body>
 </html>
