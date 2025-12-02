@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HITS Corredora de Seguros | Hire It Safe</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Colores extraídos aproximados del logo
+                        'hits-blue': '#004B85',   /* Azul Corporativo Principal */
+                        'hits-dark': '#00335c',   /* Azul más oscuro para hovers */
+                        'hits-red': '#D64531',    /* Rojo/Naranja del icono del click */
+                        'hits-gray': '#9CA3AF',   /* Gris del slogan */
+                        'hits-light': '#F3F4F6',  /* Fondo gris muy suave */
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 15px rgba(0,0,0,0.05);
+        }
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        .hero-overlay {
+            /* Degradado azul oscuro sobre el video para que el texto blanco resalte */
+            background: linear-gradient(to right, rgba(0, 75, 133, 0.9) 0%, rgba(0, 30, 60, 0.6) 100%);
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1) translateY(-5px);
+        }
+        
+        /* Animación suave de entrada */
+        .fade-up {
+            animation: fadeUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 antialiased bg-white">
+
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0 flex items-center">
+                    <img class="h-16 w-auto" src="img/logo.png" alt="HITS Logo" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
+                    <div id="logo-fallback" class="hidden text-2xl font-serif font-bold text-hits-blue">HITS<span class="text-hits-red">.</span></div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-hits-blue hover:text-hits-red transition font-medium text-sm tracking-wide">INICIO</a>
+                    <a href="#nosotros" class="text-hits-blue hover:text-hits-red transition font-medium text-sm tracking-wide">NOSOTROS</a>
+                    <a href="#servicios" class="text-hits-blue hover:text-hits-red transition font-medium text-sm tracking-wide">SERVICIOS</a>
+                    <a href="#contacto" class="border-2 border-hits-red text-hits-red px-6 py-2 rounded hover:bg-hits-red hover:text-white transition font-bold text-sm tracking-wider uppercase">
+                        Cotizar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="vid/hero.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 hero-overlay"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-20">
+            <div class="lg:w-3/4">
+                <div class="inline-block border-l-4 border-hits-red pl-4 mb-6 fade-up" style="animation-delay: 0.1s;">
+                    <span class="text-gray-200 font-bold tracking-[0.15em] uppercase text-sm">Respaldo Integral</span>
+                </div>
+                <h1 class="text-5xl sm:text-7xl font-serif font-bold text-white leading-tight mb-6 fade-up" style="animation-delay: 0.2s;">
+                    Hire It <span class="text-hits-red">Safe</span>.<br>
+                    Seguros con visión legal.
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-300 mb-10 font-light max-w-2xl fade-up" style="animation-delay: 0.3s;">
+                    Corredora boutique liderada por abogados. Entendemos la letra chica para que tú no tengas que preocuparte por ella. Innovación en seguros, rigor en la defensa.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 fade-up" style="animation-delay: 0.4s;">
+                    <a href="#servicios" class="bg-hits-red text-white px-8 py-4 rounded shadow-lg hover:bg-red-700 transition font-bold text-center uppercase tracking-wide">
+                        Ver Soluciones
+                    </a>
+                    <a href="#contacto" class="bg-white/10 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded hover:bg-white hover:text-hits-blue transition font-bold text-center uppercase tracking-wide">
+                        Hablemos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute -top-6 -left-6 w-full h-full bg-hits-light rounded-lg z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1742&q=80" 
+                         alt="Abogado y Corredor" 
+                         class="relative z-10 w-full rounded shadow-xl object-cover grayscale hover:grayscale-0 transition duration-700">
+                </div>
+
+                <div class="lg:col-span-7 lg:pl-10">
+                    <h2 class="text-hits-blue font-serif text-4xl font-bold mb-6">Innovación Boutique.<br>Seriedad Jurídica.</h2>
+                    <p class="text-gray-600 mb-6 text-lg font-light leading-relaxed">
+                        HITS nace para llenar un vacío en el mercado: la desconexión entre la póliza contratada y la defensa real ante un siniestro.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        No somos vendedores de seguros tradicionales. Somos un equipo interdisciplinario donde la agilidad comercial se encuentra con el respaldo legal. Al contratar con nosotros, obtienes implícitamente una primera capa de blindaje jurídico para tu patrimonio.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 border-t border-gray-100 pt-8">
+                        <div>
+                            <i class="ph ph-gavel text-4xl text-hits-red mb-3"></i>
+                            <h4 class="font-bold text-hits-blue text-lg">Respaldo Legal</h4>
+                            <p class="text-sm text-gray-500">Supervisión de abogados en cada contrato y siniestro.</p>
+                        </div>
+                        <div>
+                            <i class="ph ph-handshake text-4xl text-hits-red mb-3"></i>
+                            <h4 class="font-bold text-hits-blue text-lg">Atención Boutique</h4>
+                            <p class="text-sm text-gray-500">Sin call centers. Trato directo, rápido y personalizado.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-24 bg-hits-light relative">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-gray-200 opacity-20 transform skew-x-12 z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 max-w-3xl mx-auto">
+                <span class="text-hits-red font-bold tracking-widest uppercase text-xs">Nuestras Áreas</span>
+                <h2 class="text-hits-blue font-serif text-4xl font-bold mt-3 mb-4">Protegemos lo que más valoras</h2>
+                <p class="text-gray-500">Coberturas diseñadas estratégicamente para profesionales, empresas y familias.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-2xl transition duration-300 group cursor-pointer border-b-4 border-transparent hover:border-hits-red">
+                    <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-hits-blue transition">
+                        <i class="ph ph-first-aid text-3xl text-hits-blue group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hits-blue mb-4">RC Médica & Salud</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        Especialistas en proteger tu carrera. Cobertura ante demandas por negligencia, garantizando tu defensa y tranquilidad profesional.
+                    </p>
+                    <span class="text-hits-red text-sm font-bold uppercase tracking-wider group-hover:underline">Detalles &rarr;</span>
+                </div>
+
+                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-2xl transition duration-300 group cursor-pointer border-b-4 border-transparent hover:border-hits-red">
+                    <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-hits-blue transition">
+                        <i class="ph ph-briefcase text-3xl text-hits-blue group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hits-blue mb-4">Seguros Empresa</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        Desde Pymes a grandes corporaciones. Garantía, Incendio, Responsabilidad Civil y Flotas. Auditoría de riesgos incluida.
+                    </p>
+                    <span class="text-hits-red text-sm font-bold uppercase tracking-wider group-hover:underline">Detalles &rarr;</span>
+                </div>
+
+                <div class="bg-white p-10 rounded-sm shadow-sm hover:shadow-2xl transition duration-300 group cursor-pointer border-b-4 border-transparent hover:border-hits-red">
+                    <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-hits-blue transition">
+                        <i class="ph ph-house-line text-3xl text-hits-blue group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-hits-blue mb-4">Personas y Patrimonio</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        Tu auto, tu hogar y tu vida. Gestionamos tus pólizas personales con la misma rigurosidad que las corporativas.
+                    </p>
+                    <span class="text-hits-red text-sm font-bold uppercase tracking-wider group-hover:underline">Detalles &rarr;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="relative py-24 bg-hits-blue overflow-hidden">
+        <div class="absolute -left-20 -top-20 w-96 h-96 bg-hits-red rounded-full opacity-10 blur-3xl"></div>
+        <div class="absolute right-0 bottom-0 w-96 h-96 bg-blue-400 rounded-full opacity-10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <div class="text-white flex flex-col justify-center">
+                    <h2 class="font-serif text-4xl font-bold mb-6">¿Hablamos?</h2>
+                    <p class="text-gray-300 mb-10 text-lg font-light">
+                        Déjanos tus datos. Un especialista analizará tu caso y te contactará con una propuesta a tu medida.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-white/10 p-3 rounded-full mr-4">
+                                <i class="ph ph-map-pin text-hits-red text-xl"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-sm text-gray-200">Visítanos</h5>
+                                <p class="text-gray-400 text-sm mt-1">Cerro El Plomo 5630, Oficina 201,<br>Las Condes, Santiago.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-white/10 p-3 rounded-full mr-4">
+                                <i class="ph ph-envelope-simple text-hits-red text-xl"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-sm text-gray-200">Escríbenos</h5>
+                                <p class="text-gray-400 text-sm mt-1">contacto@hitscorredoraseguros.cl</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-2xl">
+                    
+                    <div id="hubspot-container">
+                        <div class="mb-6">
+                            <h3 class="text-hits-blue text-xl font-bold mb-1">Solicitar Contacto</h3>
+                            <p class="text-gray-500 text-xs">Complete el formulario y le responderemos a la brevedad.</p>
+                        </div>
+                        
+                        <form onsubmit="event.preventDefault(); alert('Este es un formulario de demostración. Aquí irá tu integración con HubSpot.');" class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Nombre</label>
+                                    <input type="text" class="w-full bg-gray-50 border border-gray-300 p-2 rounded focus:outline-none focus:border-hits-blue focus:ring-1 focus:ring-hits-blue transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Apellido</label>
+                                    <input type="text" class="w-full bg-gray-50 border border-gray-300 p-2 rounded focus:outline-none focus:border-hits-blue focus:ring-1 focus:ring-hits-blue transition">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Email Corporativo</label>
+                                <input type="email" class="w-full bg-gray-50 border border-gray-300 p-2 rounded focus:outline-none focus:border-hits-blue focus:ring-1 focus:ring-hits-blue transition">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Interés</label>
+                                <select class="w-full bg-gray-50 border border-gray-300 p-2 rounded focus:outline-none focus:border-hits-blue focus:ring-1 focus:ring-hits-blue transition text-gray-600">
+                                    <option>Seleccione una opción...</option>
+                                    <option>Responsabilidad Civil Médica</option>
+                                    <option>Seguros para Empresa</option>
+                                    <option>Seguros Personales (Auto/Hogar)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Mensaje</label>
+                                <textarea rows="3" class="w-full bg-gray-50 border border-gray-300 p-2 rounded focus:outline-none focus:border-hits-blue focus:ring-1 focus:ring-hits-blue transition"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-hits-red text-white font-bold uppercase tracking-widest text-sm py-3 rounded hover:bg-red-700 transition shadow-lg mt-2">
+                                Enviar
+                            </button>
+                        </form>
+                        </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                     <span class="text-2xl font-serif font-bold text-white">HITS<span class="text-hits-red">.</span></span>
+                     <p class="text-xs mt-2 max-w-xs leading-relaxed">
+                        Corredora de Seguros con visión legal. <br>Hire It Safe.
+                     </p>
+                </div>
+                <div class="text-center md:text-right text-xs">
+                    <p class="mb-1">&copy; 2024 HITS Corredora de Seguros SpA.</p>
+                    <p class="text-gray-600">Inscripción CMF N° 9298 | Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56900000000" target="_blank" class="whatsapp-float bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center hover:bg-green-600">
+        <i class="ph ph-whatsapp-logo text-3xl"></i>
+    </a>
+
+</body>
+</html>
